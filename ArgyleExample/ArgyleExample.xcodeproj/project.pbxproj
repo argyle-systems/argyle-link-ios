@@ -114,7 +114,7 @@
 			);
 			mainGroup = 8514C1C52313E9B300E558F0;
 			packageReferences = (
-				85E0A1032E1F000000A1B2C3 /* XCRemoteSwiftPackageReference "argyle-link-ios" */,
+				85E0A1032E1F000000A1B2C3 /* XCLocalSwiftPackageReference ".." */,
 			);
 			productRefGroup = 8514C1CF2313E9B300E558F0 /* Products */;
 			projectDirPath = "";
@@ -357,21 +357,17 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		85E0A1032E1F000000A1B2C3 /* XCRemoteSwiftPackageReference "argyle-link-ios" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/argyle-systems/argyle-link-ios";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 5.16.0;
-			};
+/* Begin XCLocalSwiftPackageReference section */
+		85E0A1032E1F000000A1B2C3 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
 		};
-/* End XCRemoteSwiftPackageReference section */
+/* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		85E0A1022E1F000000A1B2C3 /* Argyle */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 85E0A1032E1F000000A1B2C3 /* XCRemoteSwiftPackageReference "argyle-link-ios" */;
+			package = 85E0A1032E1F000000A1B2C3 /* XCLocalSwiftPackageReference ".." */;
 			productName = Argyle;
 		};
 /* End XCSwiftPackageProductDependency section */

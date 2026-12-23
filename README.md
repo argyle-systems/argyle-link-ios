@@ -8,8 +8,8 @@ First-time installation instructions are below.
 **************************Requirements:**************************
 
 - iOS 15.0+
-- Xcode 14.0+
-- Swift 5.5+
+- Xcode 15.0+
+- Swift 5.9+
 
 ## Installing the SDK
 
@@ -57,8 +57,7 @@ To enhance the multi-factor authentication (MFA) experience of users, the Link S
 
 ## Implementing Link
 
-1. Log-in to Console and retrieve a copy of your [Link key](https://console.argyle.com/link-key)
-2. Create a user token:
+1. Create a user token:
 - **New users**
     1. Create a new user by sending a **POST** to the [users endpoint](https://docs.argyle.com/guides/reference/create-a-user) of the Argyle API
     2. The response payload will include an `id` and `user_token`
@@ -69,18 +68,12 @@ To enhance the multi-factor authentication (MFA) experience of users, the Link S
         - Include the `id` of the user in the request body as a JSON object in the format `{"user": "<id>"}`
     2. A `user_token` will be included in the response payload
     3. Initialize Link by passing the `user_token` as the value for the `userToken` parameter
-1. Initialize Link using the Link key and user token. 
-
-<aside>
-ℹ️ Make sure the Link key matches the environment of the `sandbox` parameter.
-
-</aside>
+2. Initialize Link with the user token. Make sure the `sandbox` parameter matches the environment the user token was created in.
 
 Example Link initialization for iOS:
 
 ```swift
 var config = LinkConfig(
-    linkKey: "YOUR_LINK_KEY",
     userToken: "USER_TOKEN",
     sandbox: true // Set to false for production environment.
 )
@@ -100,10 +93,21 @@ config.onDDSError = { data in
     print("Result: onDDSError \(data)")
 }
 config.onTokenExpired = { handler in
-		print("onTokenExpired")
-		// generate your new token here
+    print("onTokenExpired")
+    // generate your new token here
     // handler(newToken)
 }
 
 ArgyleLink.start(from: viewController, config: config)
 ```
+
+## Running the example app
+
+`ArgyleExample/` uses the package from this checkout, so it also works for trying out SDK changes:
+
+1. Open `ArgyleExample/ArgyleExample.xcodeproj` (close any other Xcode window that has this package open)
+2. Set `USER_TOKEN` in `ArgyleExample/ViewController.swift` to a sandbox user token - don't commit it
+3. Run the `ArgyleExample` scheme on a simulator or device
+
+Changes under `Sources/` are picked up on the next run. Run the tests with
+`xcodebuild test -scheme Argyle -destination 'platform=iOS Simulator,name=<simulator>'`.

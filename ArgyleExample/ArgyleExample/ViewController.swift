@@ -22,7 +22,7 @@ class ViewController: UIViewController {
 //        Take the user directly to a connected account
 //        config.accountId = "ACCOUNT_ID"
 
-//        Use flow, more info: https://docs.argyle.com/guides/docs/customize
+//        Use flow, more info: https://console.argyle.com/flows
 //        config.flowId = "00000000"
 
 //         Use direct deposit switching, more info: https://docs.argyle.com/guides/docs/direct-deposit-switching

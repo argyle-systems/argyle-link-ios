@@ -40,6 +40,17 @@ targets: [
 
 The Argyle pod is no longer updated, as CocoaPods trunk is moving to read-only. Previously published versions remain installable, but new SDK versions are released through Swift Package Manager only. To migrate, remove `pod 'Argyle'` from your `Podfile`, run `pod install`, then add the package as described above. No code changes are needed: the module is still imported with `import Argyle`.
 
+## Camera access
+
+Link lets users take photos of their documents (paystubs, W-2s and similar) when uploading them. iOS terminates any app that opens the camera without a usage description, so add `NSCameraUsageDescription` to your app's `Info.plist`:
+
+```
+<key>NSCameraUsageDescription</key>
+<string>Take photos of your documents to upload them.</string>
+```
+
+The SDK cannot add this key for you: a Swift package cannot change the host app's `Info.plist`.
+
 ## Directly opening email clients
 
 To enhance the multi-factor authentication (MFA) experience of users, the Link SDK supports directly opening the user’s email client. To enable this feature…

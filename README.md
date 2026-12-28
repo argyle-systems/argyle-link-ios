@@ -1,7 +1,7 @@
 # Argyle iOS SDK
 ![release](https://img.shields.io/github/v/release/argyle-systems/argyle-link-ios?style=for-the-badge)
 
-Argyle’s iOS Link SDK provides a way to integrate [Link](https://docs.argyle.com/guides/docs/argyle-link-overview) into your iOS app.
+Argyle’s iOS Link SDK provides a way to integrate [Link](https://docs.argyle.com/link/overview) into your iOS app.
 
 First-time installation instructions are below.
 
@@ -70,12 +70,12 @@ To enhance the multi-factor authentication (MFA) experience of users, the Link S
 
 1. Create a user token:
 - **New users**
-    1. Create a new user by sending a **POST** to the [users endpoint](https://docs.argyle.com/guides/reference/create-a-user) of the Argyle API
+    1. Create a new user by sending a **POST** to the [users endpoint](https://docs.argyle.com/api-reference/users/create-a-user) of the Argyle API
     2. The response payload will include an `id` and `user_token`
     3. Save the `id` for quickly creating user tokens for this user in the future
     4. Initialize Link by passing the `user_token` as the value for the `userToken` parameter
 - **Returning users**
-    1. Send a **POST** request to the [user-tokens endpoint](https://docs.argyle.com/guides/reference/create-a-user-token) of the Argyle API
+    1. Send a **POST** request to the [user-tokens endpoint](https://docs.argyle.com/api-reference/user-tokens/create-a-user-token) of the Argyle API
         - Include the `id` of the user in the request body as a JSON object in the format `{"user": "<id>"}`
     2. A `user_token` will be included in the response payload
     3. Initialize Link by passing the `user_token` as the value for the `userToken` parameter

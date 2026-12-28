@@ -25,7 +25,7 @@ class ViewController: UIViewController {
 //        Use flow, more info: https://console.argyle.com/flows
 //        config.flowId = "00000000"
 
-//         Use direct deposit switching, more info: https://docs.argyle.com/guides/docs/direct-deposit-switching
+//         Use direct deposit switching
 //        config.ddsConfig = "YOUR_DDS_CONFIG"
 
         setupCallbacks(&config)

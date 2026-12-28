@@ -33,8 +33,8 @@ class WebCallbacksBridge {
 
         let jsTokenUpdateFunc = "window.argyleInterfaceOnTokenUpdate"
         let onTokenExpired: (() -> Void)? = if let onRefresh = config.onTokenExpired {
-            {
-                onRefresh({ [weak self] newToken in
+            { [weak self] in
+                onRefresh({ newToken in
                     self?.evaluateJavaScript?("\(jsTokenUpdateFunc)('\(newToken)');")
                 })
             }
@@ -166,7 +166,7 @@ extension AccountData {
 extension FormData {
     static func parse(_ object: [String: Any]) throws -> FormData {
         return try FormData(
-            accountId: cast(object["accountId"]),
+            accountId: (try? cast(object["accountId"])) ?? "",
             userId: cast(object["userId"])
         )
     }

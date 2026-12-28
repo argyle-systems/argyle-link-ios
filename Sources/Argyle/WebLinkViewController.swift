@@ -81,7 +81,7 @@ final class WebLinkViewController: UIViewController, WKScriptMessageHandler, WKU
     }
 
     func close() {
-        webView.evaluateJavaScript("window.argyle.close();")
+        webView.evaluateJavaScript("window.argyle ? window.argyle.close() : argyleCloseNatively();")
     }
 
     func webView(
@@ -106,7 +106,7 @@ final class WebLinkViewController: UIViewController, WKScriptMessageHandler, WKU
             return
         }
         if let body = message.body as? String, body == "action_close_sdk" {
-            dismiss(animated: true)
+            presentingViewController?.dismiss(animated: true)
         } else if let body = message.body as? [String: Any] {
             try? callbacksBridge.handleCallback(body: body)
         }

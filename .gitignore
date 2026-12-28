@@ -99,3 +99,6 @@ Pods/
 
 # Example app SPM resolution (resolves the local package)
 ArgyleExample/**/Package.resolved
+
+# SourceKit-LSP index
+.index-build/

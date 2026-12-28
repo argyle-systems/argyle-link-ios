@@ -97,5 +97,8 @@ Pods/
 
 .DS_Store
 
-# Example app SPM resolution (always tracks the latest release)
+# Example app SPM resolution (resolves the local package)
 ArgyleExample/**/Package.resolved
+
+# SourceKit-LSP index
+.index-build/

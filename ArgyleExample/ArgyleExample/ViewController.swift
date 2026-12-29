@@ -22,10 +22,10 @@ class ViewController: UIViewController {
 //        Take the user directly to a connected account
 //        config.accountId = "ACCOUNT_ID"
 
-//        Use customization, more info: https://docs.argyle.com/guides/docs/customize
-//        config.customizationId = "00000000"
+//        Use flow, more info: https://console.argyle.com/flows
+//        config.flowId = "00000000"
 
-//         Use direct deposit switching, more info: https://docs.argyle.com/guides/docs/direct-deposit-switching
+//         Use direct deposit switching
 //        config.ddsConfig = "YOUR_DDS_CONFIG"
 
         setupCallbacks(&config)
